@@ -1,0 +1,24 @@
+<article>
+  <h1>
+    <%= article.title %>
+  </h1>
+  <span>Authored by
+    <ul id="author-list">
+      <% for (const author of article.authors) { %>
+        <li><a href="<%= author.address.href %>"><%= author.name %></a></li>
+      <% } %>
+    </ul>
+  </span>
+  <span>Published at
+    <time datetime="<%= article.publishedAt.toISO() %>">
+      <%= article.publishedAt.toFormat('MMMM dd, yyyy') %>
+    </time>
+  </span>
+  <hr>
+  <section>
+    <%= article.description %>
+  </section>
+  <section>
+    <%= article.body %>
+  </section>
+</article>
