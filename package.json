@@ -26,12 +26,17 @@
   },
   "dependencies": {
     "ejs": "^7.0.2",
+    "jsdom": "^29.1.1",
     "luxon": "^3.7.2",
     "markdown-it": "^15.1.0",
+    "markdown-it-class": "^1.0.0",
     "package-directory": "^8.2.0",
     "simple-git": "^4.3.0"
   },
   "devDependencies": {
+    "@types/ejs": "^3.1.5",
+    "@types/jsdom": "^30.0.0",
+    "@types/luxon": "^3.7.6",
     "@types/node": "^26.6.12"
   }
 }
