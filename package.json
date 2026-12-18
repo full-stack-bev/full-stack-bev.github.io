@@ -18,6 +18,9 @@
   "author": "Full Stack Bev",
   "type": "commonjs",
   "main": "index.js",
+  "imports": {
+    "#src/*": "./src/*"
+  },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
@@ -25,7 +28,10 @@
     "ejs": "^7.0.2",
     "luxon": "^3.7.2",
     "markdown-it": "^15.1.0",
+    "package-directory": "^8.2.0",
     "simple-git": "^4.3.0"
   },
-  "devDependencies": {}
+  "devDependencies": {
+    "@types/node": "^26.6.12"
+  }
 }
