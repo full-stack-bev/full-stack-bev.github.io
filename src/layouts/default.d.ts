@@ -10,6 +10,7 @@ export interface IRenderDefaultArticle extends IRenderPage {
       name: string;
       address: URL;
     }>;
+    tags: string[],
     body: string;
   };
   navbar: {

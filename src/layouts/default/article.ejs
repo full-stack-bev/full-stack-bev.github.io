@@ -1,24 +1,32 @@
-<article>
-  <h1>
+<article >
+  <h1 class="console">
     <%= article.title %>
   </h1>
-  <span>Authored by
+  <span class="human">Authored by
     <ul id="author-list">
       <% for (const author of article.authors) { %>
         <li><a href="<%= author.address.href %>"><%= author.name %></a></li>
       <% } %>
     </ul>
   </span>
-  <span>Published at
+  <span class="human">Published at
     <time datetime="<%= article.publishedAt.toISO() %>">
       <%= article.publishedAt.toFormat('MMMM dd, yyyy') %>
     </time>
   </span>
   <hr>
-  <section>
-    <%= article.description %>
+  <section class="human">
+    <p>
+      <%= article.description %>
+    </p>
+    <ul>
+      <!-- Not sure how to deal with per-tag search RN, but the tags are there -->
+      <% for (const tag of article.tags) { %>
+        <li><%= tag.name %></li>
+      <% } %>
+    </ul>
   </section>
-  <section>
-    <%= article.body %>
+  <section class="console">
+    <%= md.render(article.body) %>
   </section>
 </article>
