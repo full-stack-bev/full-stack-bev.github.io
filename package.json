@@ -1,7 +1,31 @@
 {
+  "private": true,
+  "name": "full-stack-bev.github.io",
+  "version": "1.0.0",
+  "description": "Every mistake I made, every lesson I learned, every conclusion I reached. Consider this human unless otherwise noted.",
+  "keywords": [
+    "full-stack-bev"
+  ],
+  "homepage": "https://github.com/full-stack-bev/full-stack-bev.github.io#readme",
+  "bugs": {
+    "url": "https://github.com/full-stack-bev/full-stack-bev.github.io/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/full-stack-bev/full-stack-bev.github.io.git"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Full Stack Bev",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
   "dependencies": {
     "ejs": "^7.0.2",
     "luxon": "^3.7.2",
-    "markdown-it": "^15.1.0"
-  }
+    "markdown-it": "^15.1.0",
+    "simple-git": "^4.3.0"
+  },
+  "devDependencies": {}
 }
