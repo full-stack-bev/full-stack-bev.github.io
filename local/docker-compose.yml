@@ -1,0 +1,13 @@
+# Serves dist/ on http://localhost:8080 the way GitHub Pages would.
+# From the repo root: node src/build.mjs && docker compose -f local/docker-compose.yml up -d
+# Paths are relative to this file, hence ../dist.
+name: full-stack-bev
+
+services:
+  site:
+    image: nginx:1.27-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ../dist:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
