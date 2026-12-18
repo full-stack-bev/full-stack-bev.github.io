@@ -1,0 +1,9 @@
+# Serves dist/ on http://localhost:8080 the way GitHub Pages would. Build first: node build.mjs
+services:
+  site:
+    image: nginx:1.27-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./dist:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
