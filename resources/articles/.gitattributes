@@ -1,0 +1,13 @@
+# Article tags, read by the build via `git check-attr`.
+# One block per article, by bare filename: tags follow a post across uncrafted/ → wip/ → finalized/.
+# Lines with the same pattern accumulate, so an article's attributes can span several lines.
+# Attributes are prefixed `blog-` so they never collide with git's or GitHub's own.
+# Values can't contain whitespace: multiple tags are comma-separated.
+#
+#   blog-tags    topics, comma-separated
+#   blog-lang    BCP 47 language code, rendered as <html lang>
+#   blog-format  markup flavour the renderer must use
+
+the-raven-among-crows.md  blog-tags=fiction,birds,short-story
+the-raven-among-crows.md  blog-lang=en
+the-raven-among-crows.md  blog-format=commonmark
