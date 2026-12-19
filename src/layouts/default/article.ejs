@@ -1,4 +1,4 @@
-<article >
+<article class="grow shrink">
   <h1 class="console">
     <%= article.title %>
   </h1>
@@ -14,7 +14,7 @@
       <%= article.publishedAt.toFormat('MMMM dd, yyyy') %>
     </time>
   </span>
-  <hr>
+  <hr class="mt-4 mb-4">
   <section class="human">
     <p>
       <%= article.description %>
@@ -27,6 +27,6 @@
     </ul>
   </section>
   <section class="console">
-    <%= md.render(article.body) %>
+    <%- md.render(article.body) %>
   </section>
 </article>

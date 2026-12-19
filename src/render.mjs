@@ -1,5 +1,5 @@
-import path from "node:path";
-import fs from "node:fs/promises";
+import Path from "node:path";
+import Fs from "node:fs/promises";
 import { simpleGit } from 'simple-git';
 import { renderAsDefault } from "./layouts/index.mjs";
 import { DateTime } from "luxon";
@@ -9,25 +9,34 @@ const git = simpleGit({ strict: true });
 
 /** @param {string} filePath */
 async function renderFile(filePath) {
-  const [
+  let [
     data, content
   ] = await Promise.all([
     gatherData(filePath),
-    fs.readFile(filePath, "utf-8")
+    Fs.readFile(filePath, "utf-8")
   ])
+  let output;
   switch(data.layout) {
-    case '': {
-      return renderAsDefault({
+    case 'default': {
+      console.log("ricevo", data.history.all[0])
+      console.log("ricevo", data.history.all[0].date)
+      output = await renderAsDefault({
         article: {
           title: "lol",
           description: "lol",
           publishedAt: DateTime.fromISO(data.history.all[0].date),
           body: content,
-          authors: [],
-          tags: []
+          authors: [
+            { name: "Bev", address: new URL("http://localhost") },
+            { name: "Bav", address: new URL("http://localhost") }
+          ],
+          tags: ["birds"]
         },
         navbar: {
-          articles: []
+          articles: [
+            { name: "bufo", address: new URL("http://localhost") },
+            { name: "bafo", address: new URL("http://localhost") }
+          ]
         },
         page: {
           title: 'lol',
@@ -41,6 +50,10 @@ async function renderFile(filePath) {
       throw new TypeError(`Error while process file ${filePath}: layout ${data.layout} isn't valid`)
     }
   }
+  return Fs.writeFile(
+    Path.resolve(import.meta.dirname, "..", `dist/${Path.parse(filePath).name}.html`),
+    output
+  )
 }
 
 /** @param {string} filePath */
@@ -86,3 +99,13 @@ async function getGitAttributes(filePath) {
   }
   return attributes;
 }
+async function main() {
+  const inFolder = Path.resolve(import.meta.dirname, "..", "resources/articles/finalized");
+  const fileNames = await Fs.readdir(inFolder);
+
+  return fileNames.filter(file => file.endsWith(".md")).
+    map(fileName => Path.resolve(inFolder, fileName)).
+    map(file => renderFile(file))
+} 
+
+await main();

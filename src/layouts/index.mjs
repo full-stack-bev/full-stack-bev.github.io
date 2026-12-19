@@ -1,6 +1,5 @@
 import Ejs from "ejs"
 import Path from "node:path"
-import Fs from "node:fs/promises";
 import MarkdownIt from "markdown-it";
 import markdownItClass from "markdown-it-class";
 
@@ -17,11 +16,7 @@ const md = new MarkdownIt().use(markdownItClass, {
 
 /** @param {Omit<import('./default.js').IRenderDefaultArticle, "md">} data */
 export async function renderAsDefault(data) {
-  const template = await Fs.readFile(
-    Path.resolve(import.meta.dirname, "default.ejs"),
-    "utf-8"
-  );
-  return Ejs.render(template, {
+  return Ejs.renderFile(Path.resolve(import.meta.dirname, "default.ejs"), {
     ...data,
     md
   });
@@ -32,12 +27,8 @@ export async function renderAsDefault(data) {
  * @param {"default"} [layout="default"]
  */
 export default async function renderAs(data, layout = "default") {
-  const template = await Fs.readFile(
+  return Ejs.renderFile(
     Path.resolve(import.meta.dirname, `${layout.toLowerCase()}.ejs`),
-    "utf-8"
-  );
-  return Ejs.render(
-    template,
     {
       ...data,
       md
