@@ -29,7 +29,7 @@
     <meta name="tdm-reservation" content="1">
     <meta property="og:type" content="article">
     <meta property="og:title" content="<%= page.title%>">
-    <meta property="og:description" content="<%= page.description %>">
+    <meta property="og:description" content="<%= page.description.replace(/\n/g, "") %>">
     <meta property="og:url" content="https://full-stack-bev.github.io/<%= page.address %>">
     <meta property="article:published_time" content="<%= article.publishedAt.toISO() %>">
     <style>
@@ -47,6 +47,10 @@
       }
       a:focus {
         outline: none;
+      }
+      a[aria-current=\"page\"]::before {
+        content: ">";
+        margin-right: 0.5rem; 
       }
     </style>
   </head>

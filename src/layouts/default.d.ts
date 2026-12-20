@@ -15,7 +15,7 @@ export interface IRenderDefaultArticle extends IRenderPage {
   };
   navbar: {
     articles: Array<{
-      name: string;
+      title: string;
       address: URL;
     }>
   } 

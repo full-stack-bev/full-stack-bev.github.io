@@ -43,7 +43,7 @@ async function renderFile(allData, index) {
         },
         navbar: {
           articles: articles.map(
-            article => ({name: article.title, address: new URL(article.slug, "http://localhost")})
+            article => ({title: article.title, address: new URL(article.slug, "http://localhost")})
           )
         },
         page: {

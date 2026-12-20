@@ -45,6 +45,6 @@ export default async function gatherData(fromPath) {
     title: h1Inline.content,
     description: paragraphInline.content,
     content: [...lines.slice(0, h1Open.map[0]), ...lines.slice(paragraphOpen.map[1])].join("\n"),
-    slug: fromPath.base.replace("\s", "-")
+    slug: fromPath.name.replace(/\s/g, "-")
   };
 }
