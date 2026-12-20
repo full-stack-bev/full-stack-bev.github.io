@@ -1,7 +1,16 @@
 <header class="flex flex-col gap-2 items-start">
-  <a href="/" class="underline text-xl
-    focus-visible:bg-black focus-visible:text-white
-    focus-visible:dark:bg-white focus-visible:dark:text-black
-    font-[Wordmark] [font-synthesis:none]">Full Stack Bev</a>
+  <div class="flex flex-row gap-2 items-center">
+    <a href="/" class="underline text-xl
+      focus-visible:bg-black focus-visible:text-white
+      focus-visible:dark:bg-white focus-visible:dark:text-black
+      font-[Wordmark] [font-synthesis:none]">Full Stack Bev</a>
+    <!--
+      DEV ONLY: runs axe-core against this page and logs the violations to the console.
+      Shown on localhost and file:// only, so a deploy can't expose it; axe (~650 KB) is fetched on click, never on page load.
+    -->
+    <button id="a11y-check" hidden class="self-start mt-4 underline focus-visible:bg-black focus-visible:text-white focus-visible:dark:bg-white focus-visible:dark:text-black">
+      Run accessibility check
+    </button>
+  </div>
   <span class="text-base human self-center italic"> <%= page.header %> </span>
 </header>

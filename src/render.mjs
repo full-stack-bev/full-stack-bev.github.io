@@ -10,6 +10,15 @@ const ROOT = Path.resolve(import.meta.dirname, "..");
 const git = simpleGit({ baseDir: ROOT, strict: true });
 const license = await Fs.readFile(Path.resolve(import.meta.dirname, "..", "LICENSE"), "utf-8");
 
+async function main() {
+  const inFolder = Path.resolve(import.meta.dirname, "..", "resources/articles");
+  const fileNames = await Fs.readdir(inFolder);
+
+  return fileNames.filter(file => file.endsWith(".md")).
+    map(fileName => Path.resolve(inFolder, fileName)).
+    map(file => renderFile(file))
+} 
+
 /** @param {string} filePath */
 async function renderFile(filePath) {
   let [
@@ -23,18 +32,17 @@ async function renderFile(filePath) {
 
   switch(data.layout) {
     case 'default': {
-      console.log("ricevo", data.history.all[0])
-      console.log("ricevo", data.history.all[0].date)
       output = await renderAsDefault({
         article: {
           title: "",
           description: "",
-          publishedAt: DateTime.fromISO(data.history.all[0].date),
+          // git log lists newest first: the oldest commit is the one that published the post
+          publishedAt: DateTime.fromISO(data.history.all[data.history.all.length - 1].date),
           body: content,
           authors: data.history.all.map(
             entry => ({ name: entry.author, address: new URL(entry.author, "https://github.com/")})
           ),
-          tags: ["birds"]
+          tags: data.tags
         },
         navbar: {
           articles: [
@@ -51,11 +59,11 @@ async function renderFile(filePath) {
           address: parsed.name.replace(" ", "-"),
           footer: license,
         },
-      })
+      });
       break;
     }
     default: {
-      throw new TypeError(`Error while process file ${filePath}: layout ${data.layout} isn't valid`)
+      throw new TypeError(`Error while process file ${filePath}: layout ${data.layout} isn't valid`);
     }
   }
   return Fs.writeFile(
@@ -73,13 +81,15 @@ async function gatherData(filePath) {
     getGitAttributes(filePath),
     git.log({
       file: filePath,
+      // Without it the history stops at the last rename, and moving a post would reset its publish date
+      "--follow": null,
       format: {
         author: "%aN",
         message: "%s",
         date: "%aI"
       },
     })
-  ])
+  ]);
   return {
     layout: gitAttributes["blog-layout"] || "default",
     tags: Object.keys(gitAttributes).
@@ -88,7 +98,7 @@ async function gatherData(filePath) {
     ),
     language: gitAttributes["blog-lang"] || null,
     history: gitHistory,
-  }
+  };
 }
 
 /**
@@ -107,13 +117,5 @@ async function getGitAttributes(filePath) {
   }
   return attributes;
 }
-async function main() {
-  const inFolder = Path.resolve(import.meta.dirname, "..", "resources/articles");
-  const fileNames = await Fs.readdir(inFolder);
-
-  return fileNames.filter(file => file.endsWith(".md")).
-    map(fileName => Path.resolve(inFolder, fileName)).
-    map(file => renderFile(file))
-} 
 
 await main();

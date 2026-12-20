@@ -6,7 +6,14 @@
         <div class="flex flex-row gap-2 italic">
           <span>Authored by</span>
           <ul id="author-list">
-            <% for (const author of article.authors) { %>
+            <% const shown = {};
+              for (const author of article.authors) {
+                if (!shown[author.name]) {
+                  shown[author.name] = true;
+                } else {
+                  break;
+                }
+              %>
               <li class="human">
                 <address>
                   <a href="<%= author.address.href %>"
@@ -35,10 +42,10 @@
       <p>
         <%= article.description %>
       </p>
-      <ul>
+      <ul class="flex flex-row text-xs gap-2">
         <!-- Not sure how to deal with per-tag search RN, but the tags are there -->
         <% for (const tag of article.tags) { %>
-          <li><%= tag.name %></li>
+          <li><%= tag %></li>
         <% } %>
       </ul>
     </section>
