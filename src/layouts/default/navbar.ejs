@@ -3,7 +3,7 @@
   <% if(navbar.articles.length) { %>
     <ul class="list-none">
       <% for (const article of navbar.articles) { %>
-        <li><a href="<%= article.address.href %>"><%= article.name %></a></li>
+        <li><a href="<%= article.address.href %>" class="underline"><%= article.name %></a></li>
       <% } %>
     </ul>
   <% } %>

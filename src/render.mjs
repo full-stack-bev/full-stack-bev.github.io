@@ -5,7 +5,9 @@ import { renderAsDefault } from "./layouts/index.mjs";
 import { DateTime } from "luxon";
 import Package from "../package.json" with { type: "json" };
 
-const git = simpleGit({ strict: true });
+const ROOT = Path.resolve(import.meta.dirname, "..");
+// Anchored on the repo, not on process.cwd(): git must resolve paths from the same place fs does
+const git = simpleGit({ baseDir: ROOT, strict: true });
 const license = await Fs.readFile(Path.resolve(import.meta.dirname, "..", "LICENSE"), "utf-8");
 
 /** @param {string} filePath */
