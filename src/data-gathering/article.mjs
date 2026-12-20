@@ -12,5 +12,6 @@ export default async function gatherData(filePath) {
   return {
     ...fromGit,
     ...fromFile,
+    resource: parsed
   }
 }

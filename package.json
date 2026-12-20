@@ -22,8 +22,8 @@
     "#src/*": "./src/*"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "render": "node src/render.mjs"
+    "test": "node --test",
+    "render": "node src/main.mjs"
   },
   "dependencies": {
     "ejs": "^7.0.2",
