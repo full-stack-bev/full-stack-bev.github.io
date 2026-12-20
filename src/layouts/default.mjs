@@ -11,7 +11,10 @@ const md = new MarkdownIt().use(markdownItClass, {
   h5: ['text-xl', 'dark:text-emerald-300'],
   h6: ['text-lg', 'dark:text-emerald-300'],
   p: ['text-base'],
-  a: ["font-bold", "text-blue-600", "dark:text-sky-400", "underline"]
+  a: [
+    "font-bold", "text-blue-600", "dark:text-sky-400", "underline",
+    "focus-visible:bg-black", "focus-visible:text-white", "focus-visible:dark:bg-white", "focus-visible:dark:text-black"
+  ]
 });
 
 /**

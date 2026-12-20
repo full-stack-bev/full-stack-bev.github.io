@@ -1,45 +1,49 @@
-<article class="grow shrink">
-  <div class="flex flex-row items-center gap-2 flex-wrap justify-between">
-    <h1 class="console text-5xl dark:text-emerald-300"> <%= article.title %> </h1>
-    <div class="flex flex-col items-end text-sm">
-      <div class="flex flex-row gap-2">
-        <em>Authored by</em>
-        <ul id="author-list ml-1">
-          <% for (const author of article.authors) { %>
-            <li class="human">
-              <a href="<%= author.address.href %>"
-                class="font-bold underline
-                  text-blue-600 dark:text-sky-400
-                  focus:bg-black focus:text-white
-                  focus:dark:bg-white focus:dark:text-black
-                ">
-                <em><%= author.name %></em>
-              </a>
-            </li>
-          <% } %>
-        </ul>
-      </div>
-      <div>
-        <em>Published on</em>
-        <time datetime="<%= article.publishedAt.toISO() %>">
-          <em><%= article.publishedAt.toFormat('MMMM dd, yyyy') %></em>
-        </time>
+<main class="grow shrink">
+  <article>
+    <div class="flex flex-row items-center gap-2 flex-wrap justify-between">
+      <h1 class="console text-5xl dark:text-emerald-300"> <%= article.title %> </h1>
+      <div class="flex flex-col items-end text-sm">
+        <div class="flex flex-row gap-2">
+          <em>Authored by</em>
+          <ul id="author-list ml-1">
+            <% for (const author of article.authors) { %>
+              <li class="human">
+                <address>
+                  <a href="<%= author.address.href %>"
+                    class="font-bold underline
+                      text-blue-600 dark:text-sky-400
+                      focus-visible:bg-black focus-visible:text-white
+                      focus-visible:dark:bg-white focus-visible:dark:text-black
+                    ">
+                    <em><%= author.name %></em>
+                  </a>
+                </address>
+              </li>
+            <% } %>
+          </ul>
+        </div>
+        <div>
+          <em>Published on</em>
+          <time datetime="<%= article.publishedAt.toISO() %>">
+            <em><%= article.publishedAt.toFormat('MMMM dd, yyyy') %></em>
+          </time>
+        </div>
       </div>
     </div>
-  </div>
-  <hr class="mt-4 mb-4">
-  <section class="human mb-4">
-    <p>
-      <%= article.description %>
-    </p>
-    <ul>
-      <!-- Not sure how to deal with per-tag search RN, but the tags are there -->
-      <% for (const tag of article.tags) { %>
-        <li><%= tag.name %></li>
-      <% } %>
-    </ul>
-  </section>
-  <section class="console ml-4">
-    <%- article.body %>
-  </section>
-</article>
+    <hr class="mt-4 mb-4">
+    <section class="human mb-4">
+      <p>
+        <%= article.description %>
+      </p>
+      <ul>
+        <!-- Not sure how to deal with per-tag search RN, but the tags are there -->
+        <% for (const tag of article.tags) { %>
+          <li><%= tag.name %></li>
+        <% } %>
+      </ul>
+    </section>
+    <section class="console ml-4">
+      <%- article.body %>
+    </section>
+  </article>
+</main>
