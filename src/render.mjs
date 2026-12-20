@@ -108,7 +108,7 @@ async function getGitAttributes(filePath) {
   return attributes;
 }
 async function main() {
-  const inFolder = Path.resolve(import.meta.dirname, "..", "resources/articles/finalized");
+  const inFolder = Path.resolve(import.meta.dirname, "..", "resources/articles");
   const fileNames = await Fs.readdir(inFolder);
 
   return fileNames.filter(file => file.endsWith(".md")).

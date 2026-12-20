@@ -1,11 +1,11 @@
 <main class="grow shrink">
-  <article>
+  <article id="main-content">
     <div class="flex flex-row items-center gap-2 flex-wrap justify-between">
-      <h1 class="console text-5xl dark:text-emerald-300"> <%= article.title %> </h1>
+      <h1 class="console text-5xl text-violet-500 dark:text-emerald-300"> <%= article.title %> </h1>
       <div class="flex flex-col items-end text-sm">
-        <div class="flex flex-row gap-2">
-          <em>Authored by</em>
-          <ul id="author-list ml-1">
+        <div class="flex flex-row gap-2 italic">
+          <span>Authored by</span>
+          <ul id="author-list">
             <% for (const author of article.authors) { %>
               <li class="human">
                 <address>
@@ -15,17 +15,17 @@
                       focus-visible:bg-black focus-visible:text-white
                       focus-visible:dark:bg-white focus-visible:dark:text-black
                     ">
-                    <em><%= author.name %></em>
+                    <%= author.name %>
                   </a>
                 </address>
               </li>
             <% } %>
           </ul>
         </div>
-        <div>
-          <em>Published on</em>
+        <div class="italic">
+          <span>Published on</span>
           <time datetime="<%= article.publishedAt.toISO() %>">
-            <em><%= article.publishedAt.toFormat('MMMM dd, yyyy') %></em>
+            <%= article.publishedAt.toFormat('MMMM dd, yyyy') %>
           </time>
         </div>
       </div>

@@ -1,9 +1,9 @@
-<footer class="flex flex-row text-xs items-center flex-wrap justify-between gap-2">
-  <ul class="shrink">
+<footer class="flex flex-row text-xs items-center justify-between gap-2">
+  <ul class="shrink-0">
     <li> <a class="underline focus-visible:bg-black focus-visible:text-white focus-visible:dark:bg-white focus-visible:dark:text-black" href="https://github.com/full-stack-bev">The author</a> </li>
     <li> <a class="underline focus-visible:bg-black focus-visible:text-white focus-visible:dark:bg-white focus-visible:dark:text-black" href="https://github.com/full-stack-bev/full-stack-bev.github.io">The repository</a> </li>
   </ul>
-  <p class="human grow text-right">
+  <small class="shrink text-right">
     <%- page.footer.replace(/[\n]+/g, "\n").split("\n").map((el, i) => i !== 0 ? el : `<b>${el}</b>`).join("<br>"); %>
   </p>
 </footer>
