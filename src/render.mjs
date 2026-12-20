@@ -19,6 +19,8 @@ async function renderFile(filePath) {
     Fs.readFile(filePath, "utf-8")
   ])
   let output;
+  const parsed = Path.parse(filePath);
+
   switch(data.layout) {
     case 'default': {
       console.log("ricevo", data.history.all[0])
@@ -45,6 +47,8 @@ async function renderFile(filePath) {
           description: 'lol',
           author: data.history.all[0].author,
           header: Package.description,
+          language: data.language ?? "en",
+          address: parsed.name.replace(" ", "-"),
           footer: license,
         },
       })
@@ -82,7 +86,7 @@ async function gatherData(filePath) {
       filter(tag => tag.startsWith("blog-tag-")).
       map(tag => tag.replace(/^blog-tag-/, "")
     ),
-    language: gitAttributes["blog-lang"] || "en-EN",
+    language: gitAttributes["blog-lang"] || null,
     history: gitHistory,
   }
 }

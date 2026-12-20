@@ -1,9 +1,13 @@
 <nav class="w-40 flex-none">
-  <a href="/">Home</a>
-  <% if(navbar.articles.length) { %>
+  <% if (navbar.articles.length) { %>
     <ul class="list-none">
       <% for (const article of navbar.articles) { %>
-        <li><a href="<%= article.address.href %>" class="underline"><%= article.name %></a></li>
+        <li>
+          <a href="<%= article.address.href %>"
+            class="underline focus:bg-black focus:text-white focus:dark:bg-white focus:dark:text-black">
+            <%= article.name %>
+          </a>
+        </li>
       <% } %>
     </ul>
   <% } %>

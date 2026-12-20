@@ -6,7 +6,16 @@
         <em>Authored by</em>
         <ul id="author-list ml-1">
           <% for (const author of article.authors) { %>
-            <li class="human"><a class="font-bold text-blue-600 dark:text-sky-400 underline" href="<%= author.address.href %>"><em><%= author.name %></em></a></li>
+            <li class="human">
+              <a href="<%= author.address.href %>"
+                class="font-bold underline
+                  text-blue-600 dark:text-sky-400
+                  focus:bg-black focus:text-white
+                  focus:dark:bg-white focus:dark:text-black
+                ">
+                <em><%= author.name %></em>
+              </a>
+            </li>
           <% } %>
         </ul>
       </div>

@@ -1,11 +1,9 @@
-<footer class="text-xs">
-  <%-
-    page.footer.split("\n").map((el, i) => i !== 0 ? el : `<b>${el}</b>`).join("<br>");
-  %>
-  <!--
-  <b>Copyright (c) 2026 full-stack-bev. All rights reserved.</b>
-
-  The owner expressly reserves the right to text and data mining, including
-  for the training of AI models, pursuant to Art. 4(3) of Directive (EU) 2019/790.
-  -->
+<footer class="flex flex-row text-xs items-center flex-wrap justify-between gap-2">
+  <ul class="shrink">
+    <li> <a class="underline focus:bg-black focus:text-white focus:dark:bg-white focus:dark:text-black" href="https://github.com/full-stack-bev">The author</a> </li>
+    <li> <a class="underline focus:bg-black focus:text-white focus:dark:bg-white focus:dark:text-black" href="https://github.com/full-stack-bev/full-stack-bev.github.io">The repository</a> </li>
+  </ul>
+  <p class="human grow text-right">
+    <%- page.footer.split("\n").map((el, i) => i !== 0 ? el : `<b>${el}</b>`).join("<br>"); %>
+  </p>
 </footer>
