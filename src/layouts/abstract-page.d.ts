@@ -5,6 +5,8 @@ export default interface IRenderPage {
     title: string;
     description: string;
     author?: string;
+    header?: string;
+    footer?: string;
   },
   md: MarkdownIt
 }

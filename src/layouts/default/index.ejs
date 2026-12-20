@@ -8,16 +8,33 @@
     <title><%= page.title %></title>
     <meta name="description" content="<%= page.description %>">
     <meta name="author" content="<%= page.author || ""%>">
+    <style>
+      *:focus {
+        outline: unset;
+      }
+      *:focus::before {
+        content: ">";
+        padding-right: 0.5rem;
+      }
+      .human, .human * {
+        font-family: Roboto, sans-serif;
+      }
+
+      .console, .console * {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+      }
+    </style>
   </head>
   <body class="bg-white text-black dark:bg-black dark:text-white p-12 font-mono flex flex-col min-w-screen min-h-screen">
     <div class="flex flex-col">
-      <%- include("default/header") %>
-    </div>
-    <div class="flex flex-row flex-nowrap">
-      <%- include("default/navbar") %>
-      <%- include("default/article") %>
+      <%- include("header") %>
     </div>
     <hr class="mt-4 mb-4">
-    <%- include("default/footer") %>
+    <div class="flex flex-row flex-nowrap grow">
+      <%- include("navbar") %>
+      <%- include("article") %>
+    </div>
+    <hr class="mt-4 mb-4">
+    <%- include("footer") %>
   </body>
 </html>

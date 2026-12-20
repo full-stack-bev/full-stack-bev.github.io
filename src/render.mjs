@@ -3,9 +3,10 @@ import Fs from "node:fs/promises";
 import { simpleGit } from 'simple-git';
 import { renderAsDefault } from "./layouts/index.mjs";
 import { DateTime } from "luxon";
-
+import Package from "../package.json" with { type: "json" };
 
 const git = simpleGit({ strict: true });
+const license = await Fs.readFile(Path.resolve(import.meta.dirname, "..", "LICENSE"), "utf-8");
 
 /** @param {string} filePath */
 async function renderFile(filePath) {
@@ -22,14 +23,13 @@ async function renderFile(filePath) {
       console.log("ricevo", data.history.all[0].date)
       output = await renderAsDefault({
         article: {
-          title: "lol",
-          description: "lol",
+          title: "",
+          description: "",
           publishedAt: DateTime.fromISO(data.history.all[0].date),
           body: content,
-          authors: [
-            { name: "Bev", address: new URL("http://localhost") },
-            { name: "Bav", address: new URL("http://localhost") }
-          ],
+          authors: data.history.all.map(
+            entry => ({ name: entry.author, address: new URL(entry.author, "https://github.com/")})
+          ),
           tags: ["birds"]
         },
         navbar: {
@@ -42,6 +42,8 @@ async function renderFile(filePath) {
           title: 'lol',
           description: 'lol',
           author: data.history.all[0].author,
+          header: Package.description,
+          footer: license,
         },
       })
       break;
