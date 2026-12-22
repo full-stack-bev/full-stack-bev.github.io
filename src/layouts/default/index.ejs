@@ -54,20 +54,20 @@
       }
     </style>
   </head>
-  <body class="bg-white text-black dark:bg-black dark:text-white p-12 font-mono flex flex-col min-w-screen min-h-screen">
+  <body class="bg-white text-black dark:bg-black dark:text-white p-12 font-mono flex flex-col min-w-screen min-h-screen items-stretch">
     <!-- Wordmark: real text in a subset of Press Start 2P (only these glyphs exist); 16px keeps the pixels on the grid. TODO: subset at build time -->
     <!-- span class="font-[Wordmark] text-base [font-synthesis:none] self-start mb-8">Full Stack Bev</span -->
     <div class="flex flex-col">
       <%- include("header") %>
     </div>
     <hr class="mt-4 mb-4">
-    <div class="flex flex-row flex-nowrap grow">
+    <div class="flex flex-row flex-nowrap grow gap-4">
       <%- include("navbar") %>
       <%- include("article") %>
     </div>
     <hr class="mt-4 mb-4">
     <%- include("footer") %>
-    <script>
+    <!-- script>
       const a11yButton = document.getElementById("a11y-check");
       a11yButton.hidden = !(location.hostname === "localhost" || location.protocol === "file:");
       a11yButton.addEventListener("click", async () => {
@@ -90,6 +90,6 @@
           console.groupEnd();
         }
       });
-    </script>
+    </script-->
   </body>
 </html>

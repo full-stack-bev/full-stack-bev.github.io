@@ -11,5 +11,6 @@ export default {
   "article h5": ['text-xl', 'dark:text-emerald-300'],
   "article h6": ['text-lg', 'dark:text-emerald-300'],
   "article p": ['text-base'],
+  "article pre": ["overflow-x-auto", "border", "m-2", "p-2"],
   a: ["font-bold", "text-blue-600", "dark:text-sky-400", "underline"]
 }

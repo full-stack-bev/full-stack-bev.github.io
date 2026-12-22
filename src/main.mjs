@@ -34,12 +34,18 @@ async function renderFile(allData, index) {
           title: data.title,
           description: data.description,
           // git log lists newest first: the oldest commit is the one that published the post
-          publishedAt: DateTime.fromISO(data.history.all[data.history.all.length - 1].date),
+          publishedAt: data.history.all.length > 0
+            ? DateTime.fromISO(data.history.all[data.history.all.length - 1].date)
+            : DateTime.now(),
           body: data.content,
-          authors: data.history.all.map(
-            entry => ({ name: entry.author, address: new URL(entry.author, "https://github.com/")})
-          ),
-          tags: data.tags
+          authors: data.history.all.length > 0
+            ? data.history.all.map(
+              entry => ({ name: entry.author, address: new URL(entry.author, "https://github.com/")})
+            )
+            : [{name: "Unpublished", address: new URL("http://localhost")}],
+          tags: data.tags.length > 0 
+            ? data.tags
+            : ["uncategorized"]
         },
         navbar: {
           articles: articles.map(
@@ -49,7 +55,9 @@ async function renderFile(allData, index) {
         page: {
           title: data.title,
           description: data.description,
-          author: data.history.all[0].author,
+          author: data.history.all.length > 0
+            ? data.history.all[0].author
+            : "Unpublished",
           header: Package.description,
           language: data.language ?? "en",
           address: data.slug,

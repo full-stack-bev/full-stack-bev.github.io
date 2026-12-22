@@ -17,7 +17,7 @@
   "license": "SEE LICENSE IN LICENSE",
   "author": "Full Stack Bev",
   "type": "commonjs",
-  "main": "src/render.mAjs",
+  "main": "src/render.mjs",
   "imports": {
     "#src/*": "./src/*"
   },
