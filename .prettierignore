@@ -1,0 +1,6 @@
+dist/
+local/
+# Gitignored by its own nested .gitignore, which Prettier doesn't read
+src/scratch/
+# Articles are prose formatted by hand, and Prettier doesn't know remark-directive syntax
+resource/

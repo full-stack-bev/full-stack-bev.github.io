@@ -40,7 +40,7 @@
     <hr class="mt-4 mb-4">
     <section class="human mb-4">
       <p>
-        <%= article.description %>
+        <%- article.description.text %>
       </p>
       <ul class="flex flex-row text-xs gap-2">
         <!-- Not sure how to deal with per-tag search RN, but the tags are there -->
@@ -50,7 +50,7 @@
       </ul>
     </section>
     <section class="console ml-4">
-      <%- md.render(article.body) %>
+      <%- article.body.text %>
     </section>
   </article>
 </main>

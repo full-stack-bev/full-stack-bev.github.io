@@ -3,7 +3,6 @@
     <% for (const otherArticle of navbar.articles) { %>
       <li>
         <a href="<%= otherArticle.address.href %>"
-          class="underline focus-visible:bg-black focus-visible:text-white focus-visible:dark:bg-white focus-visible:dark:text-black"
           <%- otherArticle.title === article.title ? 'aria-current="page"' : "" %>
           ><%= otherArticle.title %></a>
       </li>

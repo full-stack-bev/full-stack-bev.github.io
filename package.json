@@ -23,20 +23,47 @@
   },
   "scripts": {
     "test": "node --test",
-    "render": "node src/main.mjs"
+    "render": "node src/main.mjs",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
+    "@shikijs/rehype": "^4.8.2",
     "ejs": "^7.0.2",
+    "hast-util-select": "^7.0.0",
     "linkedom": "^0.18.15",
     "luxon": "^3.7.2",
-    "markdown-it": "^15.1.0",
-    "markdown-it-class": "^1.0.0",
+    "mdast-util-to-string": "^4.0.0",
     "package-directory": "^8.2.0",
-    "simple-git": "^4.3.0"
+    "rehype-raw": "^7.0.0",
+    "rehype-stringify": "^10.0.1",
+    "remark": "^15.0.1",
+    "remark-directive": "^4.0.0",
+    "remark-gfm": "^4.0.1",
+    "remark-parse": "^11.0.0",
+    "remark-preset-lint-consistent": "^6.0.1",
+    "remark-preset-lint-recommended": "^7.0.1",
+    "remark-rehype": "^11.1.2",
+    "remark-stringify": "^11.0.0",
+    "shiki": "^4.8.2",
+    "simple-git": "^4.3.0",
+    "to-vfile": "^8.0.0",
+    "unified": "^11.0.5",
+    "unist-util-filter": "^5.0.1",
+    "unist-util-select": "^6.0.0",
+    "vfile": "^6.0.3",
+    "vfile-reporter": "^8.1.1"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@types/ejs": "^3.1.5",
     "@types/luxon": "^3.7.6",
-    "@types/node": "^26.6.12"
+    "@types/mdast": "^4.0.4",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3"
   }
 }

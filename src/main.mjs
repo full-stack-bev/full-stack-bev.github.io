@@ -1,4 +1,3 @@
-
 import Fs from "node:fs/promises";
 import Path from "node:path";
 import { renderAsDefault } from "./layouts/index.mjs";
@@ -13,12 +12,13 @@ async function main() {
   const fileNames = await Fs.readdir(inFolder);
 
   const allArticles = await Promise.all(
-    fileNames.filter(file => file.endsWith(".md")).
-      map(fileName => Path.resolve(inFolder, fileName)).
-      map(filePath => gatherData(filePath))
+    fileNames
+      .filter((file) => file.endsWith(".md"))
+      .map((fileName) => Path.resolve(inFolder, fileName))
+      .map((filePath) => gatherData(filePath)),
   );
   await allArticles.map((_article, i) => renderFile(allArticles, i));
-} 
+}
 
 /** @param {Array<ReturnType<gatherData>>} allData @param {number} index */
 async function renderFile(allData, index) {
@@ -27,55 +27,50 @@ async function renderFile(allData, index) {
 
   let output = "";
 
-  switch(data.layout) {
-    case 'default': {
+  switch (data.fromGit.layout) {
+    case "default": {
       output = await renderAsDefault({
         article: {
-          title: data.title,
-          description: data.description,
+          title: data.fromDocument.title.raw,
+          description: data.fromDocument.description.raw,
           // git log lists newest first: the oldest commit is the one that published the post
-          publishedAt: data.history.all.length > 0
-            ? DateTime.fromISO(data.history.all[data.history.all.length - 1].date)
-            : DateTime.now(),
-          body: data.content,
-          authors: data.history.all.length > 0
-            ? data.history.all.map(
-              entry => ({ name: entry.author, address: new URL(entry.author, "https://github.com/")})
-            )
-            : [{name: "Unpublished", address: new URL("http://localhost")}],
-          tags: data.tags.length > 0 
-            ? data.tags
-            : ["uncategorized"]
+          publishedAt:
+            data.fromGit.history.all.length > 0
+              ? DateTime.fromISO(data.fromGit.history.all[data.fromGit.history.all.length - 1].date)
+              : DateTime.now(),
+          body: data.fromDocument.content.raw,
+          authors:
+            data.fromGit.history.all.length > 0
+              ? data.fromGit.history.all.map((entry) => ({
+                  name: entry.author,
+                  address: new URL(entry.author, "https://github.com/"),
+                }))
+              : [{ name: "Unpublished", address: new URL("http://localhost") }],
+          tags: data.fromGit.tags.length > 0 ? data.fromGit.tags : ["uncategorized"],
         },
         navbar: {
-          articles: articles.map(
-            article => ({title: article.title, address: new URL(article.slug, "http://localhost")})
-          )
+          articles: articles.map((article) => ({
+            title: article.fromDocument.title.text,
+            address: new URL(article.fromDocument.title.text.replace(/\s/g, "-"), "http://localhost"),
+          })),
         },
         page: {
-          title: data.title,
-          description: data.description,
-          author: data.history.all.length > 0
-            ? data.history.all[0].author
-            : "Unpublished",
+          title: data.fromDocument.title.text,
+          description: data.fromDocument.description.text,
+          author: data.fromGit.history.all.length > 0 ? data.fromGit.history.all[0].author : "Unpublished",
           header: Package.description,
-          language: data.language ?? "en",
-          address: data.slug,
+          language: data.fromGit.language ?? "en",
+          address: data.fromDocument.title.text.replace(/\s/g, "-"),
           footer: license,
         },
       });
       break;
     }
     default: {
-      throw new TypeError(`Error while process file ${data.resource.name}: layout ${data.layout} isn't valid`);
+      throw new TypeError(`Error while process file ${data.file.basename}: layout ${data.fromGit.layout} isn't valid`);
     }
   }
-  return Fs.writeFile(
-    Path.resolve(import.meta.dirname, "..", `dist/${data.resource.name}.html`),
-    output
-  )
+  return Fs.writeFile(Path.resolve(import.meta.dirname, "..", `dist/${data.file.stem}.html`), output);
 }
-
-
 
 await main();
