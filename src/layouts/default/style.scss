@@ -1,0 +1,157 @@
+// Colours and decoration only: layout and spacing stay with Tailwind in the templates.
+// Every colour is a token on :root, redefined once for dark mode; components read tokens, never raw values.
+// Markdown output carries no classes, so .terminal-prose maps its bare elements onto the same components.
+
+:root {
+  --screen-bg: #ffffff;
+  --text: #000000;
+  --muted: #52525b; // zinc-600
+  --heading: #8b5cf6; // violet-500
+  --link: #2563eb; // blue-600
+  --emphasis: currentColor; // light mode: bold text keeps the surrounding colour
+  --border: currentColor;
+  --focus-bg: #000000;
+  --focus-text: #ffffff;
+
+  --speaker-bev-bg: #818cf8; // indigo-400
+  --speaker-claude-status: #dc2626; // red-600
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --screen-bg: #000000;
+    --text: #d1d5db; // gray-300
+    --muted: #a1a1aa; // zinc-400
+    --heading: #6ee7b7; // emerald-300
+    --link: #38bdf8; // sky-400
+    --emphasis: #f3f4f6; // gray-100
+    --focus-bg: #ffffff;
+    --focus-text: #000000;
+
+    --speaker-bev-bg: #52525b; // zinc-600
+    --speaker-claude-status: #ef4444; // red-500
+  }
+}
+
+// Keyboard focus inverts the element, so it's visible on any background
+@mixin inverted-focus {
+  &:focus {
+    outline: none;
+  }
+  &:focus-visible {
+    background: var(--focus-bg);
+    color: var(--focus-text);
+  }
+}
+
+.terminal-screen {
+  background: var(--screen-bg);
+  color: var(--text);
+}
+
+.terminal-heading {
+  color: var(--heading);
+}
+
+.terminal-link {
+  font-weight: bold;
+  color: var(--link);
+  text-decoration: underline;
+  @include inverted-focus;
+}
+
+// Looks like a link: in a terminal, everything you can act on is underlined text
+.terminal-button {
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  @include inverted-focus;
+}
+
+.terminal-codearea {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 0;
+
+  &:focus-visible {
+    outline: 2px solid var(--focus-bg);
+    outline-offset: 2px;
+  }
+}
+
+// Quoted speech is muted; bold inside it follows the quote instead of shouting in --emphasis
+.terminal-quote {
+  border-left: 1px solid var(--border);
+  color: var(--muted);
+  --emphasis: currentColor;
+}
+
+.terminal-emphasis {
+  color: var(--emphasis);
+}
+
+// One per QUOTE_TOKENS marker
+.terminal-speaker-bev {
+  background: var(--speaker-bev-bg);
+  color: var(--text);
+}
+.terminal-speaker-plain {
+  color: var(--text);
+}
+.terminal-speaker-claude-status {
+  color: var(--speaker-claude-status);
+}
+
+// Markdown output: bare elements, so the spacing they'd get from Tailwind classes lives here too
+.terminal-prose {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @extend .terminal-heading;
+  }
+  h1 {
+    font-size: 3rem;
+  }
+  h2 {
+    font-size: 2.25rem;
+  }
+  h3 {
+    font-size: 1.875rem;
+  }
+  h4 {
+    font-size: 1.5rem;
+  }
+  h5 {
+    font-size: 1.25rem;
+  }
+  h6 {
+    font-size: 1.125rem;
+  }
+
+  a {
+    @extend .terminal-link;
+  }
+  strong {
+    @extend .terminal-emphasis;
+  }
+  blockquote {
+    @extend .terminal-quote;
+    padding-left: 0.5rem;
+    margin-left: 0.5rem;
+  }
+  pre {
+    @extend .terminal-codearea;
+    margin: 0.5rem;
+    padding: 0.5rem;
+  }
+  ul {
+    padding-left: 0.5rem;
+    margin-left: 0.5rem;
+  }
+}
