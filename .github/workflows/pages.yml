@@ -1,4 +1,4 @@
-# Builds the site into dist/ with src/build.mjs and publishes it to GitHub Pages on every push to main.
+# Builds the site into dist/ with src/main.mjs and publishes it to GitHub Pages on every push to main.
 # Requires Settings → Pages → Source set to "GitHub Actions".
 name: pages
 
@@ -21,6 +21,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Publish dates and authors come from git history, so a shallow clone gets them all wrong
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version-file: .node-version
@@ -28,7 +31,7 @@ jobs:
       - run: npm ci
       - uses: actions/configure-pages@v5
       - name: Build
-        run: node src/build.mjs
+        run: npm run render
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

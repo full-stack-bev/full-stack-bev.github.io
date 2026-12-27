@@ -8,8 +8,5 @@
 #   blog-lang    BCP 47 language code, rendered as <html lang>
 #   blog-format  markup flavour the renderer must use
 
-the-raven-among-crows.md  blog-tag-fiction=
-the-raven-among-crows.md  blog-tag-birds=
-the-raven-among-crows.md  blog-tag-short-story=
-the-raven-among-crows.md  blog-lang=en
-the-raven-among-crows.md  blog-format=commonmark
+index.md  blog-lang=en
+index.md  blog-format=commonmark

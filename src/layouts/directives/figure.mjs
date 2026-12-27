@@ -36,7 +36,6 @@ export default function figurePlugin() {
       figure.data.hName = "figure";
 
       figure.children = [
-        image,
         u("containerDirective", {
           name: "figcaption",
           data: { hName: "figcaption" },
@@ -57,6 +56,7 @@ export default function figurePlugin() {
             }),
           ],
         }),
+        image,
       ];
       /*
       figure.children = [

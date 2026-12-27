@@ -10,6 +10,8 @@ const license = await Fs.readFile(Path.resolve(import.meta.dirname, "..", "LICEN
 async function main() {
   const inFolder = Path.resolve(import.meta.dirname, "..", "resource/article");
   const fileNames = await Fs.readdir(inFolder);
+  // dist/ is gitignored, so a fresh checkout (CI) doesn't have it
+  await Fs.mkdir(Path.resolve(import.meta.dirname, "..", "dist"), { recursive: true });
 
   const allArticles = await Promise.all(
     fileNames
